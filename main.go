@@ -24,6 +24,9 @@ var frame03PNG []byte
 //go:embed assets/approved.png
 var approvedPNG []byte
 
+//go:embed assets/icon.png
+var iconPNG []byte
+
 //go:embed assets/magic_word.wav
 var magicWordWAV []byte
 
@@ -116,6 +119,11 @@ func main() {
 	rl.SetConfigFlags(rl.FlagWindowUndecorated)
 	rl.InitWindow(termWinW, termWinH, "Jurassic Park - System Security Interface")
 	defer rl.CloseWindow()
+
+	// Define o ícone da janela na barra de tarefas / Alt+Tab (Linux e Windows)
+	iconImg := rl.LoadImageFromMemory(".png", iconPNG, int32(len(iconPNG)))
+	rl.SetWindowIcon(*iconImg)
+	rl.UnloadImage(iconImg)
 
 	// Impede que ESC feche o programa (saída secreta: Ctrl+Shift+Q ou digitar please/por favor)
 	rl.SetExitKey(rl.KeyNull)

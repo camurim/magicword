@@ -46,8 +46,12 @@ build_windows() {
     exit 1
   fi
   mkdir -p "$DIST_DIR"
+  if command -v x86_64-w64-mingw32-windres >/dev/null 2>&1 && [[ -f assets/icon.ico ]]; then
+    x86_64-w64-mingw32-windres scripts/windows_icon.rc -O coff -o rsrc_windows_amd64.syso
+  fi
   echo "==> Compilando Windows (amd64, sem console)..."
   GOOS=windows GOARCH=amd64 CGO_ENABLED=1 CC="$MINGW_CC" "$GO_BIN" build -ldflags="-s -w -H=windowsgui" -o "${DIST_DIR}/${APP_NAME}-windows-amd64.exe" .
+  rm -f rsrc_windows_amd64.syso
   ls -lh "${DIST_DIR}/${APP_NAME}-windows-amd64.exe"
 }
 
