@@ -1,0 +1,37 @@
+# Binários e artefatos de build
+dist/
+magicword
+*.exe
+*.exe~
+*.dll
+*.so
+*.dylib
+*.o
+*.a
+
+# Testes e cobertura Go
+*.test
+*.out
+coverage.*
+
+# Go workspace local
+go.work
+go.work.sum
+
+# Arquivos temporários e logs
+tmp/
+*.tmp
+*.bak
+*.log
+
+# Editores e IDEs
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# Sistema operacional
+.DS_Store
+Thumbs.db
+Desktop.ini
