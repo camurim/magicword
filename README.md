@@ -35,24 +35,47 @@ Gerar placeholders de áudio/aprovação (`assets/magic_word.wav` e `assets/appr
 go run scripts/gen_assets.go
 ```
 
-## Compilação
+## Compilação e Scripts
 
-### Linux (binário único)
+### Usando `make` (Linux/macOS)
 
 ```bash
-GOOS=linux GOARCH=amd64 CGO_ENABLED=1 go build -ldflags="-s -w" -o dist/magicword-linux-amd64 .
+make help           # Lista todos os comandos
+make run            # Executa diretamente (go run .)
+make build-linux    # Gera dist/magicword-linux-amd64
+make build-windows  # Cross-compila dist/magicword-windows-amd64.exe (requer MinGW-w64)
+make build-all      # Compila Linux + Windows
+make slice          # Recorta spritesheet.jpg (mantém frame_01..03.png)
+make vet            # Executa go vet
+make clean          # Remove dist/
 ```
 
-### Windows `.exe` (binário único sem console)
-
-No Linux (cross-compilation com MinGW-w64):
+### Usando `./scripts/build.sh` (Linux/macOS) ou `scripts/build.ps1` (Windows)
 
 ```bash
-GOOS=windows GOARCH=amd64 CGO_ENABLED=1 CC=x86_64-w64-mingw32-gcc go build -ldflags="-s -w -H=windowsgui" -o dist/magicword-windows-amd64.exe .
+./scripts/build.sh linux
+./scripts/build.sh windows
+./scripts/build.sh all
+./scripts/build.sh run
 ```
 
 No Windows (PowerShell):
 
 ```powershell
-$env:GOOS="windows"; $env:GOARCH="amd64"; $env:CGO_ENABLED="1"; go build -ldflags="-s -w -H=windowsgui" -o dist\magicword-windows-amd64.exe .
+.\scripts\build.ps1 -Target windows
+.\scripts\build.ps1 -Target run
+```
+
+### Comandos manuais
+
+Linux (binário único):
+
+```bash
+GOOS=linux GOARCH=amd64 CGO_ENABLED=1 go build -ldflags="-s -w" -o dist/magicword-linux-amd64 .
+```
+
+Windows `.exe` via cross-compilation no Linux (requer `sudo apt install gcc-mingw-w64-x86-64`):
+
+```bash
+GOOS=windows GOARCH=amd64 CGO_ENABLED=1 CC=x86_64-w64-mingw32-gcc go build -ldflags="-s -w -H=windowsgui" -o dist/magicword-windows-amd64.exe .
 ```
