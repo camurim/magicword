@@ -21,12 +21,6 @@ var frame02PNG []byte
 //go:embed assets/frame_03.png
 var frame03PNG []byte
 
-//go:embed assets/frame_04.png
-var frame04PNG []byte
-
-//go:embed assets/frame_05.png
-var frame05PNG []byte
-
 //go:embed assets/approved.png
 var approvedPNG []byte
 
@@ -55,14 +49,14 @@ const (
 	borderSize        = 5
 	titleBarH         = 30
 	btnSize           = 22
-	normalAnimStep    = 0.12  // ~120ms por quadro no ciclo ping-pong
-	discoAnimStep     = 0.048 // Acelerado no Modo Disco
+	normalAnimStep    = 0.14  // ~140ms por quadro (ritmo retrô com 3 frames)
+	discoAnimStep     = 0.055 // Acelerado no Modo Disco
 	approvedCloseTime = 3.0   // Fecha 3s após Palavra Mágica Aceita
 	maxFakeWins       = 3
 )
 
-// Sequência ping-pong de 5 quadros: 1 -> 2 -> 3 -> 4 -> 5 -> 4 -> 3 -> 2
-var pingPongOrder = [8]int{0, 1, 2, 3, 4, 3, 2, 1}
+// Sequência ping-pong com os 3 quadros superiores: esquerda (2) -> centro (1) -> direita (3) -> centro (1)
+var pingPongOrder = [4]int{1, 0, 2, 0}
 
 // Paleta retrô anos 90 (IRIX / NeXTSTEP / Windows 3.1)
 var (
@@ -131,9 +125,9 @@ func main() {
 	rl.InitAudioDevice()
 	defer rl.CloseAudioDevice()
 
-	// Sprites oficiais embutidos em memória (5 quadros do spritesheet recortado)
-	frameRaw := [5][]byte{frame01PNG, frame02PNG, frame03PNG, frame04PNG, frame05PNG}
-	var frames [5]rl.Texture2D
+	// Sprites oficiais embutidos em memória (3 quadros da linha superior)
+	frameRaw := [3][]byte{frame01PNG, frame02PNG, frame03PNG}
+	var frames [3]rl.Texture2D
 	for i := range frames {
 		frames[i] = loadTextureFromEmbeddedPNG(frameRaw[i])
 		defer rl.UnloadTexture(frames[i])

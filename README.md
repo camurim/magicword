@@ -9,7 +9,7 @@ Réplica portátil em Go + Raylib da sequência clássica do terminal IRIX/NeXTS
    - **1ª e 2ª tentativas**: responde instantaneamente com `access: PERMISSION DENIED.` em vermelho destacado e som de erro retrô.
    - **3ª tentativa** (ou digitando `access main security grid`): exibe `access: PERMISSION DENIED....and....` e, após **1 segundo**, abre a janela animada do personagem com áudio em loop.
 2. **Janela Animada + Efeito Pegadinha Seguro**:
-   - Anima os 5 quadros oficiais (`assets/frame_01.png` a `assets/frame_05.png`, recortados de `spritesheet.jpg` com fundo transparente) em ciclo **ping-pong** (`1 -> 2 -> 3 -> 4 -> 5 -> 4 -> 3 -> 2`) a `~120ms` por quadro, com loop contínuo de `magic_word.wav` enquanto a janela estiver ativa.
+   - Anima os 3 quadros superiores (`assets/frame_01.png` a `assets/frame_03.png`, recortados de `spritesheet.jpg` com fundo transparente) em ciclo retrô **ping-pong** (`esquerda -> centro -> direita -> centro`) a `~140ms` por quadro, com loop contínuo de `magic_word.wav` enquanto a janela estiver ativa.
    - Tentar fechar clicando no botão **`X`**, pressionando **`Esc`** ou **`Alt+F4`** não fecha o programa: a janela **treme (shake)**, emite um som de erro retrô, **centraliza** novamente na tela e **multiplica** até no máximo **3 janelas falsas internas** em cascata sobre o terminal IRIX.
 
 ## Comandos Secretos e Easter Eggs (invisíveis na interface)
